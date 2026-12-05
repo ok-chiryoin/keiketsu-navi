@@ -12,9 +12,8 @@
 <section class="panel" id="nav" tabindex="-1" aria-label="経穴の移動">
 <div class="jump"><label for="jump">経脈を選ぶ</label><select id="jump"></select><button id="go" type="button">最初の穴へ</button></div>
 <button type="button" id="flickMode" aria-pressed="false">フリックで読む</button>
-<div class="controls" aria-label="行と列の移動">
+<div class="controls" id="tableControls">
 <button type="button" data-move="left">前の列</button><button type="button" data-move="right">次の列</button>
-<button type="button" data-move="up">前の経穴</button><button type="button" data-move="down">次の経穴</button>
 </div>
 <p id="position" role="status" aria-live="polite" aria-atomic="true"></p>
 </section>
@@ -76,7 +75,7 @@ function updateFlick(){
   flickText[i].textContent=value;
  }
 }
-const horizontalButtons=document.querySelectorAll('[data-move="left"],[data-move="right"]');
+const tableControls=document.getElementById("tableControls");
 function read(prefix){status.textContent=(col===1)?data.rows[row][1]:(prefix?prefix+"。":"")+"全"+data.rows.length+"穴中 "+(row+1)+"番、"+rowCodes[row]+"、"+labels[col]+"："+data.rows[row][col];}
 function show(nextRow,nextCol,{focus=false,announce=true,scroll=true}={}){
  if(flickMode){nextCol=1;focus=false;scroll=false;}
@@ -111,7 +110,7 @@ function setMode(mode,{focus=true}={}){
  box.hidden=flickMode;
  flickView.hidden=!flickMode;
  status.hidden=flickMode;
- for(const b of horizontalButtons)b.hidden=flickMode;
+ tableControls.hidden=flickMode;
  show(row,1,{scroll:mode==="table"});
  skipNav.textContent=flickMode?"読みへ移動":"操作ボタンへ";
  skipNav.href=flickMode?"#flickCol1":"#nav";
