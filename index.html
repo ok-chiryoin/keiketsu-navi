@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>経穴ナビ | 十四経</title>
 <style>
 [hidden]{display:none!important}
-#flickView{border:1px solid #8797a6;border-radius:.5rem;padding:.75rem;margin:.5rem 0} #flickView input{display:block;width:100%;max-width:30rem;height:44px;accent-color:#233b50;direction:rtl} .flick-columns{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);gap:.5rem} .flick-cell label{display:block;font-weight:700;} .readout{display:block;overflow-wrap:anywhere;} .flick-help{margin-top:.5rem}
+#flickView{border:1px solid #8797a6;border-radius:.5rem;padding:.75rem;margin:.5rem 0} #flickView input{display:block;width:100%;max-width:30rem;height:44px;accent-color:#233b50;direction:rtl} .flick-columns{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.65fr) minmax(0,1fr);gap:.5rem} .flick-head{font-weight:700;} .readout{display:block;overflow-wrap:anywhere;}
 *{box-sizing:border-box} body{margin:0 auto;max-width:78rem;background:#fff;color:#132333;font:1rem/1.55 system-ui,sans-serif;padding:.75rem}h1{margin:0;font-size:1.5rem}p{margin:.35rem 0 .7rem} .panel{background:#f5f8fb;border:1px solid #8797a6;border-radius:.5rem;padding:.65rem;margin:.5rem 0} .jump{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem} select,button{font:inherit;min-height:44px;color:#132333;background:#fff;border:1px solid #516779;border-radius:.35rem;padding:.3rem .5rem} select{max-width:100%}button{cursor:pointer} button:hover{background:#e4edf6} :focus-visible{outline:3px solid #965200;outline-offset:2px} .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:.55rem 0} .controls button{white-space:normal} #position{margin:.45rem 0 0;min-height:3.1em} .gridbox{height:min(60dvh,34rem);min-height:12rem;overflow:auto;border:1px solid #8493a1;border-radius:.45rem;margin:.5rem 0} table{border-collapse:separate;border-spacing:0;width:100%;table-layout:fixed} caption{padding:.3rem;font-weight:bold;text-align:left} th,td{border-bottom:1px solid #a9b6c4;border-right:1px solid #d5dce2;padding:.36rem;text-align:left;overflow-wrap:anywhere} th:last-child,td:last-child{border-right:0}thead th{position:sticky;top:0;background:#233b50;color:#fff;z-index:1} tr:nth-child(even){background:#f3f7fa}.meridian{width:3.4rem}.reading{width:23%}.kanji{width:20%}td:first-child{text-align:center} .vertical{writing-mode:vertical-rl;text-orientation:upright;display:inline-block;line-height:1.35;white-space:nowrap} td[aria-selected=true]{background:#fce5a6;box-shadow:inset 0 0 0 2px #684705} .skip{display:inline-block;margin-bottom:.35rem} @media(max-width:460px){body{padding:.5rem}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.meridian{width:2.8rem}.reading{width:24%}.kanji{width:18%} th,td{padding:.3rem}.gridbox{height:46dvh}} 
 </style></head>
 <body>
@@ -20,28 +20,14 @@
 <p id="position" role="status" aria-live="polite" aria-atomic="true"></p>
 </section>
 <div id="flickView" hidden>
+<div class="flick-columns flick-head" aria-hidden="true" inert><span>経脈</span><span>読み</span><span>部位名</span><span>経穴名</span></div>
 <div class="flick-columns">
-<div class="flick-cell">
-<label for="flickCol0" aria-hidden="true">経脈</label>
 <input type="range" id="flickCol0" data-flick-col="0" aria-label="経脈" min="1" max="361" step="1" value="361">
-<span class="readout vertical" id="flickText0" aria-hidden="true"></span>
-</div>
-<div class="flick-cell">
-<label for="flickCol1" aria-hidden="true">読み</label>
 <input type="range" id="flickCol1" data-flick-col="1" aria-label="読み" min="1" max="361" step="1" value="361">
-<span class="readout" id="flickText1" aria-hidden="true"></span>
-</div>
-<div class="flick-cell">
-<label for="flickCol2" aria-hidden="true">部位名</label>
 <input type="range" id="flickCol2" data-flick-col="2" aria-label="部位名" min="1" max="361" step="1" value="361">
-<span class="readout" id="flickText2" aria-hidden="true"></span>
-</div>
-<div class="flick-cell">
-<label for="flickCol3" aria-hidden="true">経穴名</label>
 <input type="range" id="flickCol3" data-flick-col="3" aria-label="経穴名" min="1" max="361" step="1" value="361">
-<span class="readout" id="flickText3" aria-hidden="true"></span>
 </div>
-</div>
+<div class="flick-columns" aria-hidden="true" inert><span class="readout vertical" id="flickText0"></span><span class="readout" id="flickText1"></span><span class="readout" id="flickText2"></span><span class="readout" id="flickText3"></span></div>
 </div>
 <div class="gridbox" id="box"><table id="grid" role="grid" aria-label="経穴一覧" aria-rowcount="362" aria-colcount="4">
 <thead><tr><th class="meridian" scope="col">経脈</th><th class="reading" scope="col">読み</th><th scope="col">部位名</th><th class="kanji" scope="col">経穴名</th></tr></thead><tbody></tbody>
